@@ -32,6 +32,7 @@ module Data.Talos.Simd.Buffer
   , sliceToByteString
   ) where
 
+import Control.DeepSeq (NFData(..))
 import Control.Exception (IOException, catch)
 import Data.Bits (complement, (.&.))
 import qualified Data.ByteString as BS
@@ -85,6 +86,12 @@ instance Show PaddedBuffer where
   showsPrec d pb =
     showParen (d > 10) $
       showString "fromByteString " . showsPrec 11 (toByteString pb)
+
+-- | @PaddedBuffer@ is already spine- and payload-strict (an unlifted pinned
+-- 'ByteArray#' plus two unpacked 'Int's), so 'rnf' is a zero-cost constant.
+instance NFData PaddedBuffer where
+  {-# INLINE rnf #-}
+  rnf (PaddedBuffer !_ !_ !_) = ()
 
 -- | UTF-8 'IsString' instance (matching @Data.Text.Encoding.encodeUtf8 . Data.Text.pack@,
 -- without depending on @text@).

@@ -83,7 +83,7 @@ To opt in to 128-bit SIMD loops (`Word8X16#`), import `Data.Talos.Simd.Vec16` (t
 
 ### Padded Buffers & Zero-Copy Slicing (`Data.Talos.Simd.Buffer` & `Data.Talos.Simd.Bytes`)
 
-A `PaddedBuffer` stores immutable bytes in a 64-byte-aligned pinned `ByteArray#` padded with ASCII spaces (`0x20`) up to a multiple of 64 bytes plus 64 bytes of trailing slack. This allows SIMD scanners to load 64-byte chunks without bounds checks. It provides `Eq`, `Show`, UTF-8 `IsString`, `toByteString`, verbatim (`fromByteString`) and BOM-stripping (`fromByteStringStripBom`) constructors, and zero-copy streaming chunk fusion (`fromByteStringPair` / `fromByteStringPairIO`).
+A `PaddedBuffer` stores immutable bytes in a 64-byte-aligned pinned `ByteArray#` padded with ASCII spaces (`0x20`) up to a multiple of 64 bytes plus 64 bytes of trailing slack. This allows SIMD scanners to load 64-byte chunks without bounds checks. It provides `Eq`, `Show`, `NFData`, UTF-8 `IsString`, `toByteString`, verbatim (`fromByteString`) and BOM-stripping (`fromByteStringStripBom`) constructors, and zero-copy streaming chunk fusion (`fromByteStringPair` / `fromByteStringPairIO`).
 
 ```haskell
 {-# LANGUAGE MagicHash #-}

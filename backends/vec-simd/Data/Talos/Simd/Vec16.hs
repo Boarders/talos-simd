@@ -1,6 +1,9 @@
 {-# LANGUAGE BangPatterns #-}
 {-# LANGUAGE MagicHash #-}
 {-# LANGUAGE UnboxedTuples #-}
+-- Work around GHC 10 -g2 DWARF SourceNote ticks wrapping shuffleWord8X16#
+-- index literals ("Vector shuffle: shuffle indices must be literals, 0 <= i < 32").
+{-# OPTIONS_GHC -g0 #-}
 
 -- | Pure-Haskell 128-bit SIMD ('Word8X16#') byte-vector primitives for
 -- GHC >= 10.0 on 64-bit little-endian targets (AArch64 NEON, x86_64 SSE\/AVX).
@@ -165,6 +168,13 @@ matchCtrl16# vOne v = zeroToMask16# vOne (andWord8X16# v (splat16# 0xE0##))
 --
 -- Lane \(k \in [0, 7]\) of the result is \(a_{2k} \mathbin{|} a_{2k+1}\), and
 -- lane \(8 + k\) is \(b_{2k} \mathbin{|} b_{2k+1}\).
+--
+-- __Note on @-g2@ DWARF builds:__ Because 'pairOr#' is marked @INLINE@,
+-- downstream @+simd@ modules that inline 'pairOr#' (directly or via
+-- 'reduce4to16#', 'finishPairMasks#', or 'finishSingleMask#') and are compiled
+-- with @--ghc-options="-g2"@ should also add @\{\-\# OPTIONS_GHC -g0 \#\-\}@
+-- to avoid GHC 10 wrapping @shuffleWord8X16#@ index literals in @SourceNote@
+-- ticks.
 {-# INLINE pairOr# #-}
 pairOr#
   :: Word8X16# -- ^ @a@ — first 16-byte vector (reduces to lanes @0..7@)

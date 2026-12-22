@@ -3,14 +3,15 @@
 {-# LANGUAGE OverloadedStrings #-}
 
 -- | Reference oracle tests for "Data.Talos.Simd.Buffer" ('PaddedBuffer',
--- 64-byte alignment, trailing @0x20@ padding, 'Eq', 'Show', UTF-8 'IsString',
--- 'toByteString', 'stripBomBS', 'fromByteString', 'fromByteStringIO',
--- 'fromByteStringStripBom', 'fromByteStringPair',
+-- 64-byte alignment, trailing @0x20@ padding, 'Eq', 'Show', 'NFData', UTF-8
+-- 'IsString', 'toByteString', 'stripBomBS', 'fromByteString',
+-- 'fromByteStringIO', 'fromByteStringStripBom', 'fromByteStringPair',
 -- 'fromByteStringPairIO', 'sliceToByteString', 'readPaddedFile').
 module Test.Oracle.Buffer
   ( bufferOracleTests
   ) where
 
+import Control.DeepSeq (force, rnf)
 import Control.Exception (bracket)
 import qualified Data.ByteString as BS
 import qualified Data.ByteString.Builder as BSB
@@ -168,6 +169,8 @@ prop_eq_show_isString_oracle = withTests 400 $ property $ do
   toByteString pb === expected
   checkBufferInvariants expected pb === Right ()
   show pb === ("fromByteString " ++ show expected)
+  rnf pb === ()
+  force pb === pb
 
 prop_sliceToByteString_oracle :: Property
 prop_sliceToByteString_oracle = withTests 600 $ property $ do
@@ -235,6 +238,6 @@ bufferOracleTests = testGroup "Buffer (alignment, padding, BOM, pair fusion, sli
   , testProperty "sliced ByteString (unaligned ForeignPtr) invariants"         prop_slicedByteString_invariants
   , testProperty "stripBomBS / fromByteStringStripBom / fromByteString"        prop_stripBom_oracle
   , testProperty "fromByteStringPair & IO == fromByteString (a <> b)"          prop_fromByteStringPair_oracle
-  , testProperty "Eq, Show & UTF-8 IsString instances"                         prop_eq_show_isString_oracle
+  , testProperty "Eq, Show, NFData & UTF-8 IsString instances"                 prop_eq_show_isString_oracle
   , testProperty "sliceToByteString vs clamped ByteString slice"               prop_sliceToByteString_oracle
   ]

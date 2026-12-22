@@ -4,10 +4,10 @@
 
 * Initial release of `talos-simd`.
 * `Data.Talos.Simd.Buffer`: 64-byte-aligned, ASCII-space-padded `PaddedBuffer`
-  with `Eq`, `Show`, UTF-8 `IsString`, `stripBomBS`, `fromByteString`,
-  `fromByteStringStripBom`, `fromByteStringIO`, `fromByteStringPair`,
-  `fromByteStringPairIO`, `readPaddedFile`, `toByteString`, and
-  `sliceToByteString`.
+  with `Eq`, `Show`, `NFData`, UTF-8 `IsString`, `stripBomBS`,
+  `fromByteString`, `fromByteStringStripBom`, `fromByteStringIO`,
+  `fromByteStringPair`, `fromByteStringPairIO`, `readPaddedFile`,
+  `toByteString`, and `sliceToByteString`.
 * `Data.Talos.Simd.Vec16` & `Data.Talos.Simd.Swar`: 128-bit `Word8X16#` SIMD
   primitives (GHC >= 10.0, with a `-f-simd` stub for GHCi/HLS) and 64-bit
   borrow-free SWAR primitives for byte matching, movemask reduction, ASCII

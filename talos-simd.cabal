@@ -88,6 +88,7 @@ library
     Data.Talos.Simd.Number.Decimal
   build-depends:
     , bytestring >= 0.12 && < 0.13
+    , deepseq    >= 1.4  && < 1.6
 
 test-suite talos-simd-test
   import:          shared-options
@@ -111,6 +112,7 @@ test-suite talos-simd-test
   build-depends:
     , base
     , bytestring
+    , deepseq
     , directory
     , filepath
     , ghc-prim
