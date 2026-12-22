@@ -1,0 +1,19 @@
+-- Used by HLS (see hie.yaml): the same as cabal.project, but with GHC 9.14.1,
+-- because HLS does not support GHC 10 yet. Keep the two files in sync.
+
+packages:
+  .
+
+with-compiler: ghc-9.14.1
+
+package talos-simd
+  -- HLS only: the SIMD primops in backends/vec-simd need GHC 10, so use backends/vec-swar.
+  flags: -simd
+  optimization: 2
+
+allow-newer: *
+allow-older: *
+
+package hashable
+  ghc-options: -package ghc-bignum
+  haddock-options: --optghc=-package --optghc=ghc-bignum

@@ -1,0 +1,15 @@
+# Cabal / GHC build artifacts
+dist-newstyle/
+dist-*/
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+.ghc.environment.*
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
+\#*#
+.#*

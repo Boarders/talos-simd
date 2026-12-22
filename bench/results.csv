@@ -1,0 +1,23 @@
+panel,workload,implementation,value,unit
+Scan,"64B Classify + Movemask\n2 targets: comma & LF (1 MiB)","Baseline (Scalar / Stdlib)",1055.26,MB/s
+Scan,"64B Classify + Movemask\n2 targets: comma & LF (1 MiB)","talos-simd (SWAR 64-bit)",6893.77,MB/s
+Scan,"64B Classify + Movemask\n2 targets: comma & LF (1 MiB)","talos-simd (Vec16 / BitLogic)",18235.51,MB/s
+Scan,"First-Match Byte Search\n4 targets: comma, quote, LF, CR (1 MiB)","Baseline (Scalar / Stdlib)",1645.26,MB/s
+Scan,"First-Match Byte Search\n4 targets: comma, quote, LF, CR (1 MiB)","talos-simd (SWAR 64-bit)",5799.90,MB/s
+Scan,"First-Match Byte Search\n4 targets: comma, quote, LF, CR (1 MiB)","talos-simd (Vec16 / BitLogic)",13287.41,MB/s
+Scan,"Bit-to-Index Extraction\n8 bits / 64B block (1 MiB)","Baseline (Scalar / Stdlib)",1601.16,MB/s
+Scan,"Bit-to-Index Extraction\n8 bits / 64B block (1 MiB)","talos-simd (Vec16 / BitLogic)",12910.32,MB/s
+Scan,"RFC 3629 UTF-8 Validation\n100% ASCII (1 MiB)","Baseline (Scalar / Stdlib)",1031.29,MB/s
+Scan,"RFC 3629 UTF-8 Validation\n100% ASCII (1 MiB)","talos-simd (SWAR 64-bit)",17114.16,MB/s
+Scan,"RFC 3629 UTF-8 Validation\n100% ASCII (1 MiB)","talos-simd (Vec16 / BitLogic)",68389.12,MB/s
+Scan,"RFC 3629 UTF-8 Validation\n~23% multi-byte UTF-8 (1 MiB)","Baseline (Scalar / Stdlib)",826.08,MB/s
+Scan,"RFC 3629 UTF-8 Validation\n~23% multi-byte UTF-8 (1 MiB)","talos-simd (SWAR 64-bit)",2728.30,MB/s
+Numeric,"Double Formatting (Ryu d2s)\n50k finite Doubles","Baseline (Scalar / Stdlib)",3.85,Mops/s
+Numeric,"Double Formatting (Ryu d2s)\n50k finite Doubles","talos-simd (Builder)",25.00,Mops/s
+Numeric,"Double Formatting (Ryu d2s)\n50k finite Doubles","talos-simd (Direct Unboxed)",46.27,Mops/s
+Numeric,"Int64 Formatting (2-digit)\n100k signed Int64s","Baseline (Scalar / Stdlib)",126.04,Mops/s
+Numeric,"Int64 Formatting (2-digit)\n100k signed Int64s","talos-simd (Builder)",152.14,Mops/s
+Numeric,"Word64 Formatting (2-digit)\n100k unsigned Word64s","Baseline (Scalar / Stdlib)",126.49,Mops/s
+Numeric,"Word64 Formatting (2-digit)\n100k unsigned Word64s","talos-simd (Builder)",162.46,Mops/s
+Numeric,"Double Parsing (Eisel-Lemire)\n50k 18-digit decimals","Baseline (Scalar / Stdlib)",1.19,Mops/s
+Numeric,"Double Parsing (Eisel-Lemire)\n50k 18-digit decimals","talos-simd (Direct Unboxed)",331.29,Mops/s

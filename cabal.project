@@ -1,0 +1,17 @@
+packages:
+  .
+
+with-compiler: ghc-10.0.1-rc1
+
+package talos-simd
+  optimization: 2
+
+-- GHC 10.0.1-rc1 ships base-4.23; allow Hackage test/benchmark dependencies
+-- (hedgehog, tasty, etc.) to build cleanly.
+allow-newer: *
+
+-- hashable-1.5.1.0 (transitive test dep via hedgehog) imports
+-- GHC.Num.BigNat/Integer/Natural without listing ghc-bignum on GHC >= 10.
+package hashable
+  ghc-options: -package ghc-bignum
+  haddock-options: --optghc=-package --optghc=ghc-bignum
